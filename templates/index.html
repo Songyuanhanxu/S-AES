@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-AES 加密系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dark-mode.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>S-AES 加密系统</h1>
+        <p>简化AES加密标准 (Simplified Advanced Encryption Standard)</p>
+    </div>
+
+    <div class="info-box">
+        <p><strong>S-AES</strong> 是一种教学用途的简化AES算法，使用16位明文/密文块和16位密钥。本系统实现了S-AES的加密解密功能，包括单块加密、多重加密、CBC模式和中间相遇攻击功能。</p>
+    </div>
+
+    <div class="container">
+        <!-- 第1关：基本测试 -->
+        <div class="card">
+            <h2><i class="fas fa-key"></i> 基本加密/解密</h2>
+            <div class="form-group">
+                <label for="basic-input">16位十六进制输入:</label>
+                <input type="text" id="basic-input" placeholder="例如: 0123" maxlength="4">
+                <div id="basic-input-error" class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="basic-key">16位十六进制密钥:</label>
+                <input type="text" id="basic-key" placeholder="例如: 3A94" maxlength="4">
+                <div id="basic-key-error" class="error"></div>
+            </div>
+            <div class="form-group">
+                <button id="basic-encrypt-btn" class="btn"><i class="fas fa-lock"></i> 加密</button>
+                <button id="basic-decrypt-btn" class="btn"><i class="fas fa-unlock"></i> 解密</button>
+            </div>
+            <div id="basic-result" class="result"></div>
+        </div>
+
+        
+        <!-- 第3关：扩展功能（ASCII文本加密） -->
+        <div class="card">
+            <h2><i class="fas fa-file-alt"></i> ASCII文本加密/解密</h2>
+            <div class="form-group">
+                <label for="text-input">文本输入:</label>
+                <textarea id="text-input" placeholder="输入要加密的ASCII字符串..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="text-key">16位十六进制密钥:</label>
+                <input type="text" id="text-key" placeholder="例如: 3A94" maxlength="4">
+                <div id="text-key-error" class="error"></div>
+            </div>
+            <div class="form-group">
+                <button id="text-encrypt-btn" class="btn"><i class="fas fa-lock"></i> 文本加密</button>
+                <button id="text-decrypt-btn" class="btn"><i class="fas fa-unlock"></i> 文本解密</button>
+            </div>
+            <div id="text-result" class="result"></div>
+            <div class="info-box" style="margin-top: 10px; font-size: 12px;">
+                <i class="fas fa-info-circle"></i> 注意: 加密结果为ASCII字符串(可能是乱码)，每2字节为一组进行加密。
+            </div>
+        </div>
+
+        <!-- 第4关：多重加密 -->
+        <div class="card">
+            <h2><i class="fas fa-shield-alt"></i> 多重加密</h2>
+            <div class="form-group">
+                <label for="multi-type">加密类型:</label>
+                <select id="multi-type">
+                    <option value="double">双重加密 (32位密钥)</option>
+                    <option value="triple1">三重加密模式1 (32位密钥)</option>
+                    <option value="triple2">三重加密模式2 (48位密钥)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="multi-input">16位十六进制输入:</label>
+                <input type="text" id="multi-input" placeholder="例如: 0123" maxlength="4">
+                <div id="multi-input-error" class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="multi-key" id="multi-key-label">32位十六进制密钥:</label>
+                <input type="text" id="multi-key" placeholder="例如: 12345678" maxlength="12">
+                <div id="multi-key-error" class="error"></div>
+            </div>
+            <div class="form-group">
+                <button id="multi-encrypt-btn" class="btn"><i class="fas fa-lock"></i> 加密</button>
+                <button id="multi-decrypt-btn" class="btn"><i class="fas fa-unlock"></i> 解密</button>
+            </div>
+            <div id="multi-result" class="result"></div>
+        </div>
+
+        <!-- 第4关：中间相遇攻击 -->
+        <div class="card">
+            <h2><i class="fas fa-hammer"></i> 中间相遇攻击</h2>
+            <div class="form-group">
+                <label for="mitm-plaintext">16位十六进制明文:</label>
+                <input type="text" id="mitm-plaintext" placeholder="例如: 0123" maxlength="4">
+                <div id="mitm-plaintext-error" class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="mitm-ciphertext">16位十六进制密文:</label>
+                <input type="text" id="mitm-ciphertext" placeholder="例如: C69B" maxlength="4">
+                <div id="mitm-ciphertext-error" class="error"></div>
+            </div>
+            <div class="form-group">
+                <button id="mitm-btn" class="btn"><i class="fas fa-search"></i> 开始攻击</button>
+            </div>
+            <div id="mitm-result" class="result"></div>
+            <div class="info-box" style="margin-top: 10px; font-size: 12px;">
+                <i class="fas fa-info-circle"></i> 注意: 中间相遇攻击可能需要一些时间来完成。
+            </div>
+        </div>
+
+        <!-- 第5关：CBC模式 -->
+        <div class="card">
+            <h2><i class="fas fa-link"></i> CBC模式</h2>
+            <div class="form-group">
+                <label for="cbc-input">文本输入:</label>
+                <textarea id="cbc-input" placeholder="输入要加密的文本..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="cbc-key">16位十六进制密钥:</label>
+                <input type="text" id="cbc-key" placeholder="例如: 3A94" maxlength="4">
+                <div id="cbc-key-error" class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="cbc-iv">初始向量 IV (16位十六进制):</label>
+                <input type="text" id="cbc-iv" placeholder="例如: 0000" maxlength="4">
+                <button id="generate-iv-btn" class="btn btn-small"><i class="fas fa-random"></i> 生成随机IV</button>
+                <div id="cbc-iv-error" class="error"></div>
+            </div>
+            <div class="form-group">
+                <button id="cbc-encrypt-btn" class="btn"><i class="fas fa-lock"></i> CBC加密</button>
+                <button id="cbc-decrypt-btn" class="btn"><i class="fas fa-unlock"></i> CBC解密</button>
+            </div>
+            <div id="cbc-result" class="result"></div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>S-AES 张馨予 宋元含旭 &copy; 2025 | <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a></p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+</body>
+</html>
