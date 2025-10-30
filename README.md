@@ -22,7 +22,13 @@ S-AES（Simplified Advanced Encryption Standard）是一种教学用途的简化
 
 ### 第2关：交叉测试
 
-- S-AES算法使用相同算法流程和转换单元，确保在不同系统上产生相同结果
+- S-AES算法使用相同算法流程和转换单元，确保在不同小组的AES算法系统上产生相同结果
+- 其他小组的加密结果
+![其他小组](./screenshots/Cross_encode_others.png)
+- 我们小组的加密结果,以及解密结果
+![我们小组加密](./screenshots/Cross_encode.png)
+![我们小组解密](./screenshots/Cross_decode.png)
+
 
 ### 第3关：扩展功能
 
